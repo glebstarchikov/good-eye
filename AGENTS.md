@@ -1,6 +1,6 @@
 # AGENTS.md
 
-good-eye is Gleb's design-inspiration library: full-page screenshots, component crops, palettes, typography and a written review for each site or app, searchable by Claude over MCP. It ships as a Claude Code plugin (MCP server and a skill) from the `glebstarchikov` marketplace, and design-factory's references step reads from it. TypeScript run directly through tsx on Node 22.13+ (for `node:sqlite`), with Playwright and Sharp.
+good-eye is Gleb's design-inspiration library: full-page screenshots, component crops, palettes, typography and a written review for each site or app, searchable by Claude over MCP. It ships as a Claude Code plugin (MCP server and a skill) from the `glebstarchikov` marketplace. TypeScript run directly through tsx on Node 22.13+ (for `node:sqlite`), with Playwright and Sharp.
 
 Write new agent instructions here. CLAUDE.md stays the single line `@AGENTS.md`.
 
@@ -17,7 +17,7 @@ Before you finish, run what CI runs: `npm run typecheck && npm test && npm run s
 ## Layout
 
 - `src/capture/` takes the screenshots: web pages through Playwright, apps from a store link or a folder of screenshots. `src/librarian/` writes the review by running `claude -p` on text taken from third-party pages, so that run gets Read and nothing else, Read only inside the entry folder (by real path), no MCP servers and none of the user's settings files. The comment in `runClaude` gives the reason for each flag, and `tests/analyze.test.ts` pins the folder, the environment and the exact flag list; widen them only on purpose. `src/server.ts` is the MCP server, and `src/cli.ts` is a shell front end to the same modules.
-- "spec §N" in code comments means `docs/superpowers/specs/2026-07-11-design-inspiration-db-design.md`, the original July design. It is out of date on storage, SQLite, the Node version and the prompt hook; where it disagrees, the code and this file win.
+- "spec §N" in code comments means `docs/specs/2026-07-11-design-inspiration-db-design.md`, the original July design. It is out of date on storage, SQLite, the Node version and the prompt hook; where it disagrees, the code and this file win.
 
 ## Conventions
 
