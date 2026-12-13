@@ -21,7 +21,7 @@ The review of each design is written by `claude -p`, run without your settings f
 
 Add a design: tell Claude "add https://stripe.com to the design library, look at their pricing" (or run `node --import tsx src/cli.ts add <url> --note "..."` from the repo). You can also paste an App Store or Play Store link, or ingest a folder of screenshots.
 
-Search happens when design-factory's references step asks for it, or when you ask Claude to look something up. To search manually: `node --import tsx src/cli.ts search dark pricing --tag dark-mode`.
+Search happens when Claude looks for references during design work, or when you ask it to look something up. To search manually: `node --import tsx src/cli.ts search dark pricing --tag dark-mode`.
 
 Layout:
 - `~/.good-eye/data/designs/<slug>/` (or `$GOOD_EYE_DATA_DIR`) holds `meta.json`, `analysis.md`, screenshots, and tokens (the source of truth, outside the repo)
